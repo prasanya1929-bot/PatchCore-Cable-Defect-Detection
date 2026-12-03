@@ -1,0 +1,13 @@
+analysis,method,percentile,threshold,ci_lo_2pct5,ci_hi_97pct5,ci_width
+B_exact,1_GlobalOnly,P90,51.171347,,,
+B_exact,1_GlobalOnly,P99,55.906873,,,
+B_exact,2_ArithMean,P90,52.299822,51.7834,52.8577,1.0743
+B_exact,2_ArithMean,P99,55.588966,54.9603,56.3041,1.3438
+B_exact,3_Median,P90,52.0512,51.2441,52.9587,1.7146
+B_exact,3_Median,P99,55.357796,54.3693,56.0022,1.6329
+B_exact,4_Minimax,P90,54.994091,53.8714,54.9941,1.1227
+B_exact,4_Minimax,P99,60.259352,57.1017,60.2594,3.1577
+B_exact,5_PooledConformal,P90,53.591807,52.6038,54.9878,2.384
+B_exact,5_PooledConformal,P99,60.699661,56.54,60.6997,4.1597
+B_exact,6_CrossCondWeighted,P90,53.689239,52.7173,54.461,1.7437
+B_exact,6_CrossCondWeighted,P99,56.687272,56.0421,56.6873,0.6452

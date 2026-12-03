@@ -1,0 +1,85 @@
+section,method,metric,computed,reported,diff,match,subset,F1_macro,Recall_macro,FPR_macro,Prec_macro,Spec_macro,composite,defect
+S2_overall,global,F1 (macro),0.8179,0.8179,0.0,True,,,,,,,,
+S2_overall,global,Recall (macro),0.7891,0.7891,0.0,True,,,,,,,,
+S2_overall,global,FPR (macro),0.2214,0.2214,0.0,True,,,,,,,,
+S2_overall,global,AUROC (macro),0.8744,0.8744,0.0,True,,,,,,,,
+S2_overall,global,Worst Recall,0.663,0.663,0.0,True,,,,,,,,
+S2_overall,global,Worst FPR,0.569,0.569,0.0,True,,,,,,,,
+S2_overall,local,F1 (macro),0.5234,0.5234,0.0,True,,,,,,,,
+S2_overall,local,Recall (macro),0.4491,0.4491,0.0,True,,,,,,,,
+S2_overall,local,FPR (macro),0.0676,0.0676,0.0,True,,,,,,,,
+S2_overall,local,AUROC (macro),0.8744,0.8744,0.0,True,,,,,,,,
+S2_overall,local,Worst Recall,0.0,0.0,0.0,True,,,,,,,,
+S2_overall,local,Worst FPR,0.1897,0.19,0.0003,True,,,,,,,,
+S2_overall,bootstrap_combined,F1 (macro),0.6769,0.6769,0.0,True,,,,,,,,
+S2_overall,bootstrap_combined,Recall (macro),0.5748,0.5748,0.0,True,,,,,,,,
+S2_overall,bootstrap_combined,FPR (macro),0.0972,0.0972,0.0,True,,,,,,,,
+S2_overall,bootstrap_combined,AUROC (macro),0.8744,0.8744,0.0,True,,,,,,,,
+S2_overall,bootstrap_combined,Worst Recall,0.163,0.163,0.0,True,,,,,,,,
+S2_overall,bootstrap_combined,Worst FPR,0.3448,0.345,0.0002,True,,,,,,,,
+S3_by_type,global,F1,0.8042,0.8042,0.0,True,brightness,,,,,,,
+S3_by_type,global,Recall,0.7748,0.7748,0.0,True,brightness,,,,,,,
+S3_by_type,global,FPR,0.2414,0.2414,0.0,True,brightness,,,,,,,
+S3_by_type,local,F1,0.7689,0.7689,0.0,True,brightness,,,,,,,
+S3_by_type,local,Recall,0.6739,0.6739,0.0,True,brightness,,,,,,,
+S3_by_type,local,FPR,0.1182,0.1182,0.0,True,brightness,,,,,,,
+S3_by_type,bootstrap_combined,F1,0.8008,0.8008,0.0,True,brightness,,,,,,,
+S3_by_type,bootstrap_combined,Recall,0.7453,0.7453,0.0,True,brightness,,,,,,,
+S3_by_type,bootstrap_combined,FPR,0.1847,0.1847,0.0,True,brightness,,,,,,,
+S3_by_type,global,F1,0.8103,0.8103,0.0,True,contrast,,,,,,,
+S3_by_type,global,Recall,0.7531,0.7531,0.0,True,contrast,,,,,,,
+S3_by_type,global,FPR,0.1625,0.1625,0.0,True,contrast,,,,,,,
+S3_by_type,local,F1,0.8083,0.8083,0.0,True,contrast,,,,,,,
+S3_by_type,local,Recall,0.7251,0.7251,0.0,True,contrast,,,,,,,
+S3_by_type,local,FPR,0.1083,0.1083,0.0,True,contrast,,,,,,,
+S3_by_type,bootstrap_combined,F1,0.8096,0.8096,0.0,True,contrast,,,,,,,
+S3_by_type,bootstrap_combined,Recall,0.7376,0.7376,0.0,True,contrast,,,,,,,
+S3_by_type,bootstrap_combined,FPR,0.133,0.133,0.0,True,contrast,,,,,,,
+S3_by_type,global,F1,0.8314,0.8314,0.0,True,rotation,,,,,,,
+S3_by_type,global,Recall,0.8212,0.8212,0.0,True,rotation,,,,,,,
+S3_by_type,global,FPR,0.2461,0.2461,0.0,True,rotation,,,,,,,
+S3_by_type,local,F1,0.186,0.186,0.0,True,rotation,,,,,,,
+S3_by_type,local,Recall,0.1304,0.1304,0.0,True,rotation,,,,,,,
+S3_by_type,local,FPR,0.0094,0.0094,0.0,True,rotation,,,,,,,
+S3_by_type,bootstrap_combined,F1,0.5137,0.5137,0.0,True,rotation,,,,,,,
+S3_by_type,bootstrap_combined,Recall,0.3626,0.3626,0.0,True,rotation,,,,,,,
+S3_by_type,bootstrap_combined,FPR,0.0188,0.0188,0.0,True,rotation,,,,,,,
+S6_subsets,global,,,,,,brightness_7,0.8042,0.7748,0.2414,0.8496,0.7586,0.792,
+S6_subsets,local,,,,,,brightness_7,0.7689,0.6739,0.1182,0.9,0.8818,0.7722,
+S6_subsets,bootstrap_combined,,,,,,brightness_7,0.8008,0.7453,0.1847,0.8698,0.8153,0.7931,
+S6_subsets,global,,,,,,contrast_7,0.8103,0.7531,0.1625,0.8865,0.8375,0.8059,
+S6_subsets,local,,,,,,contrast_7,0.8083,0.7251,0.1083,0.9142,0.8917,0.8075,
+S6_subsets,bootstrap_combined,,,,,,contrast_7,0.8096,0.7376,0.133,0.8989,0.867,0.8069,
+S6_subsets,global,,,,,,brightness+contrast_14,0.8073,0.764,0.202,0.8681,0.798,0.799,
+S6_subsets,local,,,,,,brightness+contrast_14,0.7886,0.6995,0.1133,0.9071,0.8867,0.7899,
+S6_subsets,bootstrap_combined,,,,,,brightness+contrast_14,0.8052,0.7415,0.1589,0.8844,0.8411,0.8,
+S6_subsets,global,,,,,,rotation_11,0.8314,0.8212,0.2461,0.8465,0.7539,0.8174,
+S6_subsets,local,,,,,,rotation_11,0.186,0.1304,0.0094,0.9017,0.9906,0.3993,
+S6_subsets,bootstrap_combined,,,,,,rotation_11,0.5137,0.3626,0.0188,0.9789,0.9812,0.5982,
+S6_subsets,global,,,,,,all_25,0.8179,0.7891,0.2214,0.8586,0.7786,0.807,
+S6_subsets,local,,,,,,all_25,0.5234,0.4491,0.0676,0.9047,0.9324,0.618,
+S6_subsets,bootstrap_combined,,,,,,all_25,0.6769,0.5748,0.0972,0.926,0.9028,0.7112,
+S7_per_defect,global,,1.0,1.0,0.0,True,,,,,,,,bent_wire
+S7_per_defect,global,,0.32,0.32,0.0,True,,,,,,,,cable_swap
+S7_per_defect,global,,0.9346,0.935,0.0004,True,,,,,,,,combined
+S7_per_defect,global,,0.64,0.64,0.0,True,,,,,,,,cut_inner_insulation
+S7_per_defect,global,,0.748,0.748,0.0,True,,,,,,,,cut_outer_insulation
+S7_per_defect,global,,0.9933,0.993,0.0003,True,,,,,,,,missing_cable
+S7_per_defect,global,,0.852,0.852,0.0,True,,,,,,,,missing_wire
+S7_per_defect,global,,0.86,0.86,0.0,True,,,,,,,,poke_insulation
+S7_per_defect,local,,0.6738,0.674,0.0002,True,,,,,,,,bent_wire
+S7_per_defect,local,,0.1367,0.137,0.0003,True,,,,,,,,cable_swap
+S7_per_defect,local,,0.5636,0.564,0.0004,True,,,,,,,,combined
+S7_per_defect,local,,0.26,0.26,0.0,True,,,,,,,,cut_inner_insulation
+S7_per_defect,local,,0.428,0.428,0.0,True,,,,,,,,cut_outer_insulation
+S7_per_defect,local,,0.6367,0.637,0.0003,True,,,,,,,,missing_cable
+S7_per_defect,local,,0.444,0.444,0.0,True,,,,,,,,missing_wire
+S7_per_defect,local,,0.472,0.472,0.0,True,,,,,,,,poke_insulation
+S7_per_defect,bootstrap_combined,,0.8585,0.858,0.0005,True,,,,,,,,bent_wire
+S7_per_defect,bootstrap_combined,,0.18,0.18,0.0,True,,,,,,,,cable_swap
+S7_per_defect,bootstrap_combined,,0.7382,0.738,0.0002,True,,,,,,,,combined
+S7_per_defect,bootstrap_combined,,0.3314,0.331,0.0004,True,,,,,,,,cut_inner_insulation
+S7_per_defect,bootstrap_combined,,0.456,0.456,0.0,True,,,,,,,,cut_outer_insulation
+S7_per_defect,bootstrap_combined,,0.97,0.97,0.0,True,,,,,,,,missing_cable
+S7_per_defect,bootstrap_combined,,0.484,0.484,0.0,True,,,,,,,,missing_wire
+S7_per_defect,bootstrap_combined,,0.576,0.576,0.0,True,,,,,,,,poke_insulation

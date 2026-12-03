@@ -1,0 +1,18 @@
+VERIFICATION SUMMARY
+============================================================
+unified_comparison.csv rows: 75
+  Expected: 25 conditions × 3 methods = 75 rows
+  Match: True
+  Conditions: 25
+  Methods: ['bootstrap_combined', 'global', 'local']
+  All conditions have exactly 150 images: True
+  Max AUROC spread across methods within any condition: 0.0
+  AUROC is threshold-independent: True
+  Duplicate (condition, method) pairs: 0
+  Formula check brightness_1.4: computed=52.210445 stored=52.210445 match=True
+
+Per-defect recall CSV:
+  Rows: 600
+  Conditions: 25
+  Methods: ['bootstrap_combined', 'global', 'local']
+  Defect types: ['bent_wire', 'cable_swap', 'combined', 'cut_inner_insulation', 'cut_outer_insulation', 'missing_cable', 'missing_wire', 'poke_insulation']

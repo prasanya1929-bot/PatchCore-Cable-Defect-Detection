@@ -1,0 +1,288 @@
+{
+  "config_B": [
+    {
+      "id": "B_persp_003",
+      "name": "perspective_s003",
+      "kwargs": {
+        "strength": 0.03
+      },
+      "note": "Mildest perspective tilt; 5.7% border; first non-trivial keystone"
+    },
+    {
+      "id": "B_hskew_003",
+      "name": "hskew_a003",
+      "kwargs": {
+        "alpha": 0.03
+      },
+      "note": "Mildest horizontal shear; 1.5% border; barely visible offset"
+    },
+    {
+      "id": "B_vskew_003",
+      "name": "vskew_a003",
+      "kwargs": {
+        "alpha": 0.03
+      },
+      "note": "Mildest vertical shear; 1.5% border; symmetric counterpart to hskew"
+    },
+    {
+      "id": "B_affine_1",
+      "name": "affine_tx2ty1_1deg",
+      "kwargs": {
+        "tx_f": 0.02,
+        "ty_f": 0.01,
+        "sc": 1.0,
+        "ang": 1
+      },
+      "note": "Minimal mount offset (tx=2%,ty=1%,rot=1\u00b0); 2.9% border"
+    },
+    {
+      "id": "B_scale_105",
+      "name": "scale_s105_tx2",
+      "kwargs": {
+        "sc": 1.05,
+        "tx_f": 0.02,
+        "ty_f": 0.01
+      },
+      "note": "5% zoom-in + minor pan; <0.1% border; camera slightly closer"
+    },
+    {
+      "id": "B_rot_5",
+      "name": "rotation_5deg",
+      "kwargs": {
+        "angle_deg": 5
+      },
+      "note": "5\u00b0 in-plane rotation; 4.0% border; smallest rotation in prior experiment"
+    }
+  ],
+  "config_C": [
+    {
+      "id": "C_persp_003",
+      "name": "perspective_s003",
+      "kwargs": {
+        "strength": 0.03
+      },
+      "note": "5.7% border"
+    },
+    {
+      "id": "C_persp_005",
+      "name": "perspective_s005",
+      "kwargs": {
+        "strength": 0.05
+      },
+      "note": "9.7% border"
+    },
+    {
+      "id": "C_hskew_003",
+      "name": "hskew_a003",
+      "kwargs": {
+        "alpha": 0.03
+      },
+      "note": "1.5% border"
+    },
+    {
+      "id": "C_hskew_005",
+      "name": "hskew_a005",
+      "kwargs": {
+        "alpha": 0.05
+      },
+      "note": "2.5% border"
+    },
+    {
+      "id": "C_hskew_008",
+      "name": "hskew_a008",
+      "kwargs": {
+        "alpha": 0.08
+      },
+      "note": "4.0% border"
+    },
+    {
+      "id": "C_hskew_012",
+      "name": "hskew_a012",
+      "kwargs": {
+        "alpha": 0.12
+      },
+      "note": "6.0% border"
+    },
+    {
+      "id": "C_vskew_003",
+      "name": "vskew_a003",
+      "kwargs": {
+        "alpha": 0.03
+      },
+      "note": "1.5% border"
+    },
+    {
+      "id": "C_vskew_005",
+      "name": "vskew_a005",
+      "kwargs": {
+        "alpha": 0.05
+      },
+      "note": "2.5% border"
+    },
+    {
+      "id": "C_vskew_008",
+      "name": "vskew_a008",
+      "kwargs": {
+        "alpha": 0.08
+      },
+      "note": "4.0% border"
+    },
+    {
+      "id": "C_aff_1",
+      "name": "affine_tx2ty1_1d",
+      "kwargs": {
+        "tx_f": 0.02,
+        "ty_f": 0.01,
+        "sc": 1.0,
+        "ang": 1
+      },
+      "note": "2.9% border"
+    },
+    {
+      "id": "C_aff_2",
+      "name": "affine_tx4ty2_3d",
+      "kwargs": {
+        "tx_f": 0.04,
+        "ty_f": 0.02,
+        "sc": 1.02,
+        "ang": 3
+      },
+      "note": "4.1% border"
+    },
+    {
+      "id": "C_aff_3",
+      "name": "affine_tx6ty3_5d",
+      "kwargs": {
+        "tx_f": 0.06,
+        "ty_f": 0.03,
+        "sc": 1.05,
+        "ang": 5
+      },
+      "note": "4.6% border"
+    },
+    {
+      "id": "C_scale_105",
+      "name": "scale_s105_tx2",
+      "kwargs": {
+        "sc": 1.05,
+        "tx_f": 0.02,
+        "ty_f": 0.01
+      },
+      "note": "<0.1% border"
+    },
+    {
+      "id": "C_scale_110",
+      "name": "scale_s110_tx3",
+      "kwargs": {
+        "sc": 1.1,
+        "tx_f": 0.03,
+        "ty_f": 0.02
+      },
+      "note": "<0.1% border"
+    },
+    {
+      "id": "C_rot_5",
+      "name": "rotation_5deg",
+      "kwargs": {
+        "angle_deg": 5
+      },
+      "note": "4.0% border"
+    },
+    {
+      "id": "C_rot_10",
+      "name": "rotation_10deg",
+      "kwargs": {
+        "angle_deg": 10
+      },
+      "note": "7.4% border"
+    }
+  ],
+  "stress_test": [
+    {
+      "id": "ST_persp_007",
+      "name": "perspective_s007",
+      "kwargs": {
+        "strength": 0.07
+      },
+      "note": "13.3% border \u2014 decision: stress-test only"
+    },
+    {
+      "id": "ST_persp_010",
+      "name": "perspective_s010",
+      "kwargs": {
+        "strength": 0.1
+      },
+      "note": "18.9% border \u2014 stress-test only"
+    },
+    {
+      "id": "ST_persp_012",
+      "name": "perspective_s012",
+      "kwargs": {
+        "strength": 0.12
+      },
+      "note": "~24% border  \u2014 stress-test only"
+    },
+    {
+      "id": "ST_hskew_020",
+      "name": "hskew_a020",
+      "kwargs": {
+        "alpha": 0.2
+      },
+      "note": "~12% border  \u2014 stress-test only"
+    },
+    {
+      "id": "ST_vskew_012",
+      "name": "vskew_a012",
+      "kwargs": {
+        "alpha": 0.12
+      },
+      "note": "~8% border   \u2014 stress-test only"
+    },
+    {
+      "id": "ST_scale_095",
+      "name": "scale_s095_tx3",
+      "kwargs": {
+        "sc": 0.95,
+        "tx_f": 0.03,
+        "ty_f": 0.02
+      },
+      "note": "10.2% border \u2014 decision: stress-test only"
+    },
+    {
+      "id": "ST_rot_15",
+      "name": "rotation_15deg",
+      "kwargs": {
+        "angle_deg": 15
+      },
+      "note": "10.1% border \u2014 stress-test only"
+    },
+    {
+      "id": "ST_rot_20",
+      "name": "rotation_20deg",
+      "kwargs": {
+        "angle_deg": 20
+      },
+      "note": "16% border   \u2014 known failure (baseline)"
+    },
+    {
+      "id": "ST_rot_30",
+      "name": "rotation_30deg",
+      "kwargs": {
+        "angle_deg": 30
+      },
+      "note": "26% border   \u2014 known failure (baseline)"
+    }
+  ],
+  "counts": {
+    "n_source_training_images": 179,
+    "config_A_total": 179,
+    "config_B_total": 1253,
+    "config_C_total": 3043,
+    "config_B_aug_per_original": 6,
+    "config_C_aug_per_original": 16,
+    "calibration_images": 45,
+    "test_normal": 58,
+    "test_defect": 92,
+    "stress_test_conditions": 9
+  }
+}

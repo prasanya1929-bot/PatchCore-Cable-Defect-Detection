@@ -1,0 +1,13 @@
+method,percentile,threshold,bootstrap_ci_lo,bootstrap_ci_hi,analysis,n_cal_images,n_conditions,contrast_approx,conformal_disclaimer
+1_GlobalOnly,P90,51.171347,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+1_GlobalOnly,P99,55.906873,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+2_ArithMean,P90,52.307034,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+2_ArithMean,P99,55.742852,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+3_Median,P90,52.0512,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+3_Median,P99,55.364152,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+4_Minimax,P90,54.994091,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+4_Minimax,P99,60.259352,,,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,
+5_PooledConformal,P90,53.591807,52.5361,54.9439,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,"EMPIRICAL ESTIMATE — marginal over 23 conditions, n=45 source images. Not a per-condition conformal guarantee."
+5_PooledConformal,P99,60.925184,57.3909,60.9252,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,"EMPIRICAL ESTIMATE — marginal over 23 conditions, n=45 source images. Not a per-condition conformal guarantee."
+6_CrossCondWeighted,P90,53.685926,52.6829,54.477,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,"EMPIRICAL ESTIMATE — marginal over 23 conditions, n=45 source images. Not a per-condition conformal guarantee."
+6_CrossCondWeighted,P99,56.66653,56.0502,56.6665,B_all_variations,45,23,YES — contrast cal scores approximated by linear rescaling,"EMPIRICAL ESTIMATE — marginal over 23 conditions, n=45 source images. Not a per-condition conformal guarantee."

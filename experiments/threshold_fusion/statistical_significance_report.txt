@@ -1,0 +1,44 @@
+
+========================================================================
+P90: PAIRWISE WILCOXON SIGNED-RANK TESTS ON F1 (7 conditions, Holm-corrected)
+========================================================================
+Total pairs: 78, significant after Holm: 0
+  No pairs reach significance — methods are statistically indistinguishable at n=7 conditions.
+
+P90: BOOTSTRAP 95% CI ON MEAN F1 / RECALL / FPR (10,000 resamples of conditions)
+                  method  mean_f1  f1_ci_lo  f1_ci_hi  f1_ci_width  mean_recall  recall_ci_lo  recall_ci_hi  mean_fpr  fpr_ci_lo  fpr_ci_hi
+       0c_Union_min(G,L)   0.8046    0.7922    0.8147       0.0226       0.7764        0.7283        0.8323    0.2438     0.1354     0.3769
+      0a_Global_Baseline   0.8042    0.7921    0.8146       0.0225       0.7748        0.7251        0.8308    0.2414     0.1281     0.3769
+   3_BootstrapConfidence   0.8008    0.7896    0.8107       0.0211       0.7453        0.7205        0.7717    0.1847     0.1231     0.2562
+             9_MADRobust   0.7989    0.7880    0.8100       0.0220       0.7391        0.7205        0.7593    0.1773     0.1231     0.2340
+         1_SimpleAverage   0.7965    0.7852    0.8082       0.0229       0.7345        0.7189        0.7531    0.1749     0.1207     0.2340
+     5_AdaptiveShrinkage   0.7965    0.7854    0.8082       0.0228       0.7345        0.7189        0.7531    0.1749     0.1207     0.2340
+       2_WeightedAverage   0.7965    0.7852    0.8087       0.0235       0.7345        0.7189        0.7531    0.1749     0.1207     0.2315
+       4_InverseVariance   0.7946    0.7809    0.8084       0.0274       0.7283        0.7189        0.7360    0.1675     0.1207     0.2167
+          8_MedianFusion   0.7917    0.7746    0.8080       0.0334       0.7174        0.6972        0.7344    0.1502     0.1157     0.1823
+       0b_Local_Baseline   0.7689    0.7274    0.8054       0.0780       0.6739        0.6180        0.7205    0.1182     0.0985     0.1453
+0d_Intersection_max(G,L)   0.7685    0.7271    0.8052       0.0781       0.6724        0.6180        0.7190    0.1157     0.0936     0.1429
+    7_ConditionAwareNorm   0.7609    0.7090    0.8073       0.0983       0.6646        0.5916        0.7282    0.1157     0.0936     0.1453
+       6_CovarianceAware   0.5904    0.3497    0.8119       0.4622       0.5466        0.3121        0.7718    0.1305     0.0443     0.2340
+
+========================================================================
+P99: PAIRWISE WILCOXON SIGNED-RANK TESTS ON F1 (7 conditions, Holm-corrected)
+========================================================================
+Total pairs: 78, significant after Holm: 0
+  No pairs reach significance — methods are statistically indistinguishable at n=7 conditions.
+
+P99: BOOTSTRAP 95% CI ON MEAN F1 / RECALL / FPR (10,000 resamples of conditions)
+                  method  mean_f1  f1_ci_lo  f1_ci_hi  f1_ci_width  mean_recall  recall_ci_lo  recall_ci_hi  mean_fpr  fpr_ci_lo  fpr_ci_hi
+       0c_Union_min(G,L)   0.5978    0.5740    0.6205       0.0466       0.4410        0.4162        0.4643    0.0517     0.0419     0.0616
+      0a_Global_Baseline   0.5798    0.5623    0.6002       0.0379       0.4177        0.3991        0.4410    0.0345     0.0147     0.0542
+             9_MADRobust   0.5488    0.5090    0.5843       0.0752       0.3866        0.3509        0.4178    0.0296     0.0172     0.0394
+       4_InverseVariance   0.5485    0.5048    0.5899       0.0850       0.3882        0.3478        0.4270    0.0345     0.0271     0.0419
+         1_SimpleAverage   0.5448    0.5053    0.5815       0.0762       0.3835        0.3463        0.4177    0.0320     0.0197     0.0419
+     5_AdaptiveShrinkage   0.5448    0.5043    0.5813       0.0770       0.3835        0.3463        0.4177    0.0320     0.0197     0.0419
+       2_WeightedAverage   0.5448    0.5066    0.5817       0.0751       0.3835        0.3478        0.4177    0.0320     0.0197     0.0419
+   3_BootstrapConfidence   0.5391    0.4844    0.5903       0.1059       0.3804        0.3292        0.4286    0.0345     0.0271     0.0419
+          8_MedianFusion   0.5206    0.4423    0.5819       0.1396       0.3634        0.2966        0.4162    0.0271     0.0148     0.0370
+       0b_Local_Baseline   0.5033    0.3935    0.5996       0.2060       0.3556        0.2609        0.4410    0.0345     0.0246     0.0443
+    7_ConditionAwareNorm   0.4878    0.3823    0.5793       0.1970       0.3385        0.2469        0.4162    0.0271     0.0148     0.0370
+0d_Intersection_max(G,L)   0.4854    0.3925    0.5712       0.1787       0.3323        0.2546        0.4037    0.0172     0.0074     0.0271
+       6_CovarianceAware   0.4796    0.2887    0.6612       0.3725       0.3680        0.2003        0.5373    0.0468     0.0148     0.0837

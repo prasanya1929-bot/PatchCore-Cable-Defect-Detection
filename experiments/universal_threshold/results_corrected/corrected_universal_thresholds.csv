@@ -1,0 +1,7 @@
+method,universal_P90,universal_P99
+Global_Only,51.171347,55.906873
+1_ArithMean,51.963484,56.127179
+2_Median_original,51.211069,55.906873
+2_Median_corrected,51.244042,55.906873
+3_Minimax,54.994081,60.259347
+4_PooledConformal,53.549657,60.925184

@@ -1,0 +1,32 @@
+config,condition_id,condition_name,border_pct,in_training,note
+config_B,B_persp_003,perspective_s003,5.72,True,Mildest perspective tilt; 5.7% border; first non-trivial keystone
+config_B,B_hskew_003,hskew_a003,1.47,True,Mildest horizontal shear; 1.5% border; barely visible offset
+config_B,B_vskew_003,vskew_a003,1.47,True,Mildest vertical shear; 1.5% border; symmetric counterpart to hskew
+config_B,B_affine_1,affine_tx2ty1_1deg,2.92,True,"Minimal mount offset (tx=2%,ty=1%,rot=1°); 2.9% border"
+config_B,B_scale_105,scale_s105_tx2,0.02,True,5% zoom-in + minor pan; <0.1% border; camera slightly closer
+config_B,B_rot_5,rotation_5deg,4.02,True,5° in-plane rotation; 4.0% border; smallest rotation in prior experiment
+config_C,C_persp_003,perspective_s003,5.72,True,5.7% border
+config_C,C_persp_005,perspective_s005,9.66,True,9.7% border
+config_C,C_hskew_003,hskew_a003,1.47,True,1.5% border
+config_C,C_hskew_005,hskew_a005,2.47,True,2.5% border
+config_C,C_hskew_008,hskew_a008,3.97,True,4.0% border
+config_C,C_hskew_012,hskew_a012,5.97,True,6.0% border
+config_C,C_vskew_003,vskew_a003,1.47,True,1.5% border
+config_C,C_vskew_005,vskew_a005,2.47,True,2.5% border
+config_C,C_vskew_008,vskew_a008,3.97,True,4.0% border
+config_C,C_aff_1,affine_tx2ty1_1d,2.92,True,2.9% border
+config_C,C_aff_2,affine_tx4ty2_3d,4.1,True,4.1% border
+config_C,C_aff_3,affine_tx6ty3_5d,4.63,True,4.6% border
+config_C,C_scale_105,scale_s105_tx2,0.02,True,<0.1% border
+config_C,C_scale_110,scale_s110_tx3,0.02,True,<0.1% border
+config_C,C_rot_5,rotation_5deg,4.02,True,4.0% border
+config_C,C_rot_10,rotation_10deg,7.36,True,7.4% border
+stress_test,ST_persp_007,perspective_s007,13.34,False,13.3% border — decision: stress-test only
+stress_test,ST_persp_010,perspective_s010,18.89,False,18.9% border — stress-test only
+stress_test,ST_persp_012,perspective_s012,22.37,False,~24% border  — stress-test only
+stress_test,ST_hskew_020,hskew_a020,9.97,False,~12% border  — stress-test only
+stress_test,ST_vskew_012,vskew_a012,5.97,False,~8% border   — stress-test only
+stress_test,ST_scale_095,scale_s095_tx3,10.19,False,10.2% border — decision: stress-test only
+stress_test,ST_rot_15,rotation_15deg,10.12,False,10.1% border — stress-test only
+stress_test,ST_rot_20,rotation_20deg,12.36,False,16% border   — known failure (baseline)
+stress_test,ST_rot_30,rotation_30deg,15.49,False,26% border   — known failure (baseline)

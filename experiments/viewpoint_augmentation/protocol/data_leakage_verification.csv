@@ -1,0 +1,5 @@
+check,overlap_count,result
+train_only_vs_test_normal,0,PASS
+train_only_vs_test_defect,0,PASS
+cal_vs_test_normal_by_content,0,PASS (different files despite name overlap)
+cal_names_in_train_only,0,PASS (45 cal excluded from 179 train-only)

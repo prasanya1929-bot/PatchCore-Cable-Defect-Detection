@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cable Defect Inspection</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header { text-align: center; margin-bottom: 1.75rem; }
+    header h1 { font-size: 1.6rem; font-weight: 700; }
+    header p  { color: #555; margin-top: 0.35rem; font-size: 0.88rem; }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* ── drop zone ── */
+    #drop-zone {
+      border: 2px dashed #bbb;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    #drop-zone:hover, #drop-zone.drag-over {
+      border-color: #2563eb; background: #eff6ff;
+    }
+    #drop-zone input[type="file"] { display: none; }
+
+    /* ── threshold row ── */
+    .threshold-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1rem;
+      padding: .65rem .9rem;
+      background: #f8f9fb;
+      border: 1px solid #e2e6ea;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .threshold-row label { font-size: .85rem; font-weight: 600; color: #333; }
+    .threshold-row select {
+      padding: .3rem .55rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: .85rem;
+      background: #fff;
+      cursor: pointer;
+    }
+    .threshold-desc {
+      font-size: .77rem;
+      color: #666;
+      flex: 1 1 100%;
+      margin-top: .15rem;
+    }
+
+    /* ── preview + heatmap ── */
+    #preview-wrapper {
+      display: none;
+      margin-top: 1rem;
+    }
+    .view-tabs {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: .5rem;
+    }
+    .tab-btn {
+      padding: .3rem .75rem;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      background: #fff;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .image-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+      background: #000;
+    }
+    .image-frame img {
+      display: block;
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+    }
+    #heatmap-pane { display: none; }
+
+    /* ── buttons ── */
+    #inspect-btn {
+      display: block; width: 100%; margin-top: 1rem;
+      padding: .75rem; border: none; border-radius: 8px;
+      background: #2563eb; color: #fff;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    #inspect-btn:hover:not(:disabled) { background: #1d4ed8; }
+    #inspect-btn:disabled             { background: #93c5fd; cursor: default; }
+
+    #clear-btn {
+      display: none; width: 100%; margin-top: .5rem; padding: .5rem;
+      border: 1px solid #ddd; border-radius: 8px; background: #fff;
+      font-size: .88rem; cursor: pointer; color: #555;
+    }
+    #clear-btn:hover { background: #f0f0f0; }
+
+    /* ── result ── */
+    #result { margin-top: 1.25rem; display: none; }
+
+    .result-box {
+      border-radius: 8px; padding: 1rem 1.25rem;
+    }
+    .result-box.pass   { background: #f0fdf4; border: 1px solid #86efac; }
+    .result-box.defect { background: #fef2f2; border: 1px solid #fca5a5; }
+    .result-box.error  { background: #fff7ed; border: 1px solid #fdba74; }
+
+    .result-verdict { font-size: 1.2rem; font-weight: 700; margin-bottom: .4rem; }
+    .pass   .result-verdict { color: #16a34a; }
+    .defect .result-verdict { color: #dc2626; }
+    .error  .result-verdict { color: #ea580c; }
+
+    .result-row {
+      font-size: .84rem; color: #444; margin-top: .25rem;
+      display: flex; justify-content: space-between;
+    }
+    .result-row span { font-weight: 600; color: #111; }
+
+    .result-latency {
+      margin-top: .5rem; font-size: .77rem; color: #888;
+      border-top: 1px solid rgba(0,0,0,.07); padding-top: .4rem;
+    }
+
+    .provisional-note {
+      margin-top: .75rem; font-size: .77rem; color: #7c3aed;
+      background: #f5f3ff; border: 1px solid #ddd6fe;
+      border-radius: 6px; padding: .45rem .7rem;
+    }
+
+    /* ── spinner ── */
+    .spinner {
+      display: inline-block; width: 17px; height: 17px;
+      border: 3px solid rgba(255,255,255,.45);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle; margin-right: 7px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── model status badge ── */
+    #model-status {
+      font-size: .77rem; padding: .2rem .6rem;
+      border-radius: 99px; display: inline-block; margin-top: .45rem;
+    }
+    .status-ready   { background: #dcfce7; color: #166534; }
+    .status-missing { background: #fee2e2; color: #991b1b; }
+    .status-unknown { background: #f1f5f9; color: #64748b; }
+
+    /* ── heatmap legend ── */
+    .heatmap-legend {
+      display: flex; align-items: center; gap: .4rem;
+      margin-top: .4rem; font-size: .74rem; color: #555;
+    }
+    .legend-bar {
+      flex: 1; height: 10px; border-radius: 4px;
+      background: linear-gradient(to right,
+        #00007f, #0000ff, #00ffff, #00ff00, #ffff00, #ff7f00, #ff0000);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Cable Defect Inspection</h1>
+  <p>PatchCore anomaly detection &nbsp;|&nbsp; WideResNet50-2 &nbsp;|&nbsp;
+     MVTec AD Cable</p>
+  <div id="model-status" class="status-unknown">Checking model…</div>
+</header>
+
+<div class="card">
+
+  <!-- Upload zone -->
+  <div id="drop-zone" role="button" aria-label="Upload cable image" tabindex="0">
+    <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tiff" />
+    <p style="font-size:2rem">📷</p>
+    <p style="margin-top:.5rem;font-weight:600">Drop a cable image here</p>
+    <p style="color:#888;font-size:.84rem;margin-top:.25rem">
+      or click to browse — PNG, JPG, BMP, TIFF
+    </p>
+  </div>
+
+  <!-- Threshold selector -->
+  <div class="threshold-row">
+    <label for="threshold-select">Threshold:</label>
+    <select id="threshold-select">
+      <option value="p90" selected>P90 = 51.171 (better recall)</option>
+      <option value="p99">P99 = 55.907 (higher precision)</option>
+    </select>
+    <span class="threshold-desc" id="thresh-desc">
+      P90 — recall 74 %, FPR 10 % on 150-image test set.
+      Catches more defects; more false alarms than P99.
+    </span>
+  </div>
+
+  <!-- Preview + heatmap tabs -->
+  <div id="preview-wrapper">
+    <div class="view-tabs">
+      <button class="tab-btn active" id="tab-original" onclick="showTab('original')">
+        Original
+      </button>
+      <button class="tab-btn" id="tab-heatmap" onclick="showTab('heatmap')"
+              style="display:none">
+        Heatmap
+      </button>
+      <button class="tab-btn" id="tab-overlay" onclick="showTab('overlay')"
+              style="display:none">
+        Overlay
+      </button>
+    </div>
+
+    <div class="image-frame">
+      <div id="original-pane">
+        <img id="preview" alt="Uploaded cable image" />
+      </div>
+      <div id="heatmap-pane">
+        <img id="heatmap-img" alt="Anomaly heatmap" />
+      </div>
+      <div id="overlay-pane" style="display:none">
+        <img id="overlay-img" alt="Heatmap overlay" />
+      </div>
+    </div>
+
+    <div class="heatmap-legend" id="heatmap-legend" style="display:none">
+      <span>Low anomaly</span>
+      <div class="legend-bar"></div>
+      <span>High anomaly</span>
+    </div>
+  </div>
+
+  <button id="inspect-btn" disabled>Inspect</button>
+  <button id="clear-btn">Clear</button>
+
+  <div id="result" aria-live="polite"></div>
+</div>
+
+<script>
+  /* ─── Configuration ──────────────────────────────────────────────────────
+     API_BASE is read from the meta tag if present, otherwise falls back
+     to the same host (empty string means same origin / relative).
+     For local development this resolves to http://localhost:5000.
+     Change the meta tag in production without editing JS:
+       <meta name="api-base" content="https://your-server.example.com">
+  ─────────────────────────────────────────────────────────────────────── */
+  const metaBase = document.querySelector('meta[name="api-base"]');
+  const API_BASE = metaBase ? metaBase.content.replace(/\/$/, "")
+                            : "http://localhost:5000";
+
+  /* ─── DOM refs ─────────────────────────────────────────────────────────── */
+  const dropZone      = document.getElementById("drop-zone");
+  const fileInput     = document.getElementById("file-input");
+  const previewWrap   = document.getElementById("preview-wrapper");
+  const previewImg    = document.getElementById("preview");
+  const heatmapImg    = document.getElementById("heatmap-img");
+  const overlayImg    = document.getElementById("overlay-img");
+  const heatmapPane   = document.getElementById("heatmap-pane");
+  const overlayPane   = document.getElementById("overlay-pane");
+  const originalPane  = document.getElementById("original-pane");
+  const heatmapLegend = document.getElementById("heatmap-legend");
+  const tabHeatmap    = document.getElementById("tab-heatmap");
+  const tabOverlay    = document.getElementById("tab-overlay");
+  const inspectBtn    = document.getElementById("inspect-btn");
+  const clearBtn      = document.getElementById("clear-btn");
+  const resultDiv     = document.getElementById("result");
+  const statusBadge   = document.getElementById("model-status");
+  const threshSelect  = document.getElementById("threshold-select");
+  const threshDesc    = document.getElementById("thresh-desc");
+
+  let selectedFile = null;
+
+  /* ─── Threshold descriptions ───────────────────────────────────────────── */
+  const THRESH_INFO = {
+    p90: "P90 — recall 74 %, FPR 10 % on 150-image test. Catches more defects; more false alarms than P99.",
+    p99: "P99 — recall 40 %, FPR 3.5 % on 150-image test. Fewer false alarms; misses more defects."
+  };
+  threshSelect.addEventListener("change", () => {
+    threshDesc.textContent = THRESH_INFO[threshSelect.value] || "";
+  });
+
+  /* ─── Health check ──────────────────────────────────────────────────────── */
+  async function checkHealth() {
+    try {
+      const r = await fetch(`${API_BASE}/health`);
+      const d = await r.json();
+      if (d.model_ready) {
+        statusBadge.textContent = "Model ready";
+        statusBadge.className   = "status-ready";
+      } else {
+        statusBadge.textContent = "Model not loaded — " + (d.model_load_error || "unknown error");
+        statusBadge.className   = "status-missing";
+      }
+    } catch {
+      statusBadge.textContent = "Backend unreachable";
+      statusBadge.className   = "status-missing";
+    }
+  }
+  checkHealth();
+
+  /* ─── Drag & Drop ───────────────────────────────────────────────────────── */
+  dropZone.addEventListener("dragover",  e => { e.preventDefault(); dropZone.classList.add("drag-over"); });
+  dropZone.addEventListener("dragleave", ()  => dropZone.classList.remove("drag-over"));
+  dropZone.addEventListener("drop", e => {
+    e.preventDefault();
+    dropZone.classList.remove("drag-over");
+    const f = e.dataTransfer?.files?.[0];
+    if (f) loadFile(f);
+  });
+  dropZone.addEventListener("click",   () => fileInput.click());
+  dropZone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") fileInput.click(); });
+  fileInput.addEventListener("change", () => { if (fileInput.files?.[0]) loadFile(fileInput.files[0]); });
+
+  function loadFile(file) {
+    selectedFile = file;
+    previewImg.src = URL.createObjectURL(file);
+    previewWrap.style.display = "block";
+    inspectBtn.disabled = false;
+    clearResult();
+    clearBtn.style.display = "block";
+    // Reset heatmap tabs
+    hideHeatmapTabs();
+    showTab("original");
+  }
+
+  /* ─── Clear ─────────────────────────────────────────────────────────────── */
+  clearBtn.addEventListener("click", () => {
+    selectedFile = null;
+    previewImg.src = "";
+    previewWrap.style.display = "none";
+    inspectBtn.disabled = true;
+    clearBtn.style.display = "none";
+    fileInput.value = "";
+    clearResult();
+    hideHeatmapTabs();
+  });
+
+  function clearResult() {
+    resultDiv.style.display = "none";
+    resultDiv.innerHTML     = "";
+  }
+
+  /* ─── Tab switching ─────────────────────────────────────────────────────── */
+  function showTab(name) {
+    originalPane.style.display = name === "original" ? "block" : "none";
+    heatmapPane.style.display  = name === "heatmap"  ? "block" : "none";
+    overlayPane.style.display  = name === "overlay"  ? "block" : "none";
+    document.getElementById("tab-original").classList.toggle("active", name === "original");
+    document.getElementById("tab-heatmap") .classList.toggle("active", name === "heatmap");
+    document.getElementById("tab-overlay") .classList.toggle("active", name === "overlay");
+    heatmapLegend.style.display = (name === "heatmap" || name === "overlay") ? "flex" : "none";
+  }
+
+  function hideHeatmapTabs() {
+    tabHeatmap.style.display = "none";
+    tabOverlay.style.display = "none";
+    heatmapLegend.style.display = "none";
+    heatmapImg.src = "";
+    overlayImg.src = "";
+  }
+
+  function showHeatmapTabs(heatmapB64, overlayB64) {
+    if (heatmapB64) {
+      heatmapImg.src = "data:image/png;base64," + heatmapB64;
+      tabHeatmap.style.display = "inline-block";
+    }
+    if (overlayB64) {
+      overlayImg.src = "data:image/png;base64," + overlayB64;
+      tabOverlay.style.display = "inline-block";
+    }
+  }
+
+  /* ─── Inspect ───────────────────────────────────────────────────────────── */
+  inspectBtn.addEventListener("click", async () => {
+    if (!selectedFile) return;
+    inspectBtn.disabled = true;
+    inspectBtn.innerHTML = '<span class="spinner"></span>Inspecting…';
+    clearResult();
+
+    const form   = new FormData();
+    const thresh = threshSelect.value;   // "p90" or "p99"
+    form.append("image", selectedFile);
+
+    try {
+      const resp = await fetch(`${API_BASE}/inspect?threshold=${thresh}`,
+                               { method: "POST", body: form });
+      const data = await resp.json();
+
+      if (!resp.ok) {
+        showError(data.error || "Request failed.", data.detail || null);
+      } else {
+        showResult(data);
+        if (data.heatmap_b64 || data.overlay_b64) {
+          showHeatmapTabs(data.heatmap_b64, data.overlay_b64);
+        }
+      }
+    } catch (err) {
+      showError("Could not reach the backend.", err.message);
+    } finally {
+      inspectBtn.innerHTML = "Inspect";
+      inspectBtn.disabled  = false;
+    }
+  });
+
+  /* ─── Result rendering ──────────────────────────────────────────────────── */
+  function showResult(data) {
+    const isDefect  = data.verdict === "DEFECT";
+    const cls       = isDefect ? "defect" : "pass";
+    const icon      = isDefect ? "⚠️" : "✅";
+    const label     = isDefect ? "DEFECT DETECTED" : "PASS — No defect detected";
+    const latencyMs = data.inference_time_ms != null
+      ? `${data.inference_time_ms} ms` : "—";
+    const threshLabel = data.threshold_label
+      ? data.threshold_label.replace("provisional_", "").replace("_approx", "").toUpperCase()
+      : "";
+
+    resultDiv.innerHTML = `
+      <div class="result-box ${cls}">
+        <div class="result-verdict">${icon} ${label}</div>
+        <div class="result-row">
+          <span>Anomaly score</span>
+          <span>${data.anomaly_score.toFixed(3)}</span>
+        </div>
+        <div class="result-row">
+          <span>Threshold (${threshLabel})</span>
+          <span>${data.threshold.toFixed(3)}</span>
+        </div>
+        <div class="result-row">
+          <span>Margin</span>
+          <span>${(data.anomaly_score - data.threshold).toFixed(3)}</span>
+        </div>
+        <div class="result-latency">
+          ⏱ Inference: ${latencyMs}
+          &nbsp;·&nbsp; Model: ${data.load_method || "—"}
+        </div>
+        ${data.warning ? `<div class="provisional-note">⚠ ${data.warning}</div>` : ""}
+      </div>`;
+    resultDiv.style.display = "block";
+  }
+
+  function showError(message, detail) {
+    resultDiv.innerHTML = `
+      <div class="result-box error">
+        <div class="result-verdict">Error</div>
+        <div class="result-row">${esc(message)}</div>
+        ${detail ? `<div class="result-row" style="color:#666;font-size:.8rem;margin-top:.3rem">${esc(detail)}</div>` : ""}
+      </div>`;
+    resultDiv.style.display = "block";
+  }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Research app dependencies
+# Core framework (same versions as original webapp)
+flask>=3.0
+flask-cors>=4.0
+# ML / inference (shared with workspace — do not reinstall if already present)
+anomalib
+torch
+Pillow
+pandas
+numpy

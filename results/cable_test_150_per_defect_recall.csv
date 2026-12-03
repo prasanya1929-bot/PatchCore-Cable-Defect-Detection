@@ -1,0 +1,9 @@
+defect_type,n,detected_p90,recall_p90,detected_p99,recall_p99
+bent_wire,13,13,1.0,12,0.9231
+cable_swap,12,3,0.25,0,0.0
+combined,11,10,0.9091,7,0.6364
+cut_inner_insulation,14,8,0.5714,1,0.0714
+cut_outer_insulation,10,7,0.7,0,0.0
+missing_cable,12,12,1.0,12,1.0
+missing_wire,10,7,0.7,1,0.1
+poke_insulation,10,8,0.8,4,0.4

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PatchCore Threshold Research Demo</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#f0f2f5;color:#1a1a1a;min-height:100vh;padding:1.5rem 1rem}
+    h1{font-size:1.4rem;font-weight:700}
+    h2{font-size:1rem;font-weight:600;margin-bottom:.5rem;color:#333}
+    .row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+    .card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:1.25rem;flex:1;min-width:260px}
+    header{text-align:center;margin-bottom:1.25rem}
+    header p{color:#666;font-size:.85rem;margin-top:.3rem}
+    /* Status */
+    #status-bar{text-align:center;font-size:.8rem;padding:.35rem .8rem;border-radius:99px;display:inline-block;margin-top:.4rem}
+    .ok{background:#dcfce7;color:#166534} .err{background:#fee2e2;color:#991b1b} .unk{background:#f1f5f9;color:#64748b}
+    /* Upload zone */
+    #drop-zone{border:2px dashed #bbb;border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+    #drop-zone:hover,#drop-zone.over{border-color:#2563eb;background:#eff6ff}
+    #drop-zone input{display:none}
+    /* Controls */
+    .ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+    .ctrl-grid.triple{grid-template-columns:1fr 1fr 1fr}
+    label.ctrl-label{font-size:.78rem;font-weight:600;color:#444;display:block;margin-bottom:.2rem}
+    select,input[type=number],input[type=range]{width:100%;padding:.35rem .5rem;border:1px solid #ccc;border-radius:6px;font-size:.82rem;background:#fff}
+    .desc-box{font-size:.75rem;color:#555;background:#f8f9fb;border:1px solid #e2e8f0;border-radius:6px;padding:.5rem .7rem;margin-top:.4rem;min-height:2.5rem}
+    /* Buttons */
+    .btn{display:block;width:100%;padding:.7rem;border:none;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .15s}
+    .btn-primary{background:#2563eb;color:#fff} .btn-primary:hover:not(:disabled){background:#1d4ed8}
+    .btn-primary:disabled{background:#93c5fd;cursor:default}
+    .btn-clear{background:#fff;border:1px solid #ddd;color:#555;font-size:.85rem;margin-top:.4rem} .btn-clear:hover{background:#f0f0f0}
+    .spinner{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    /* Preview + heatmap */
+    #preview-wrap{display:none;margin-top:.8rem}
+    .tab-row{display:flex;gap:.4rem;margin-bottom:.4rem}
+    .tab{padding:.25rem .6rem;border:1px solid #ddd;border-radius:16px;background:#fff;font-size:.78rem;cursor:pointer;transition:background .12s}
+    .tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+    .img-frame{border-radius:8px;overflow:hidden;border:1px solid #ddd;background:#000}
+    .img-frame img{display:block;width:100%;max-height:280px;object-fit:contain}
+    /* Result */
+    #result{margin-top:.8rem;display:none}
+    .result-box{border-radius:8px;padding:.9rem 1.1rem}
+    .pass{background:#f0fdf4;border:1px solid #86efac} .defect{background:#fef2f2;border:1px solid #fca5a5} .error-box{background:#fff7ed;border:1px solid #fdba74}
+    .verdict{font-size:1.1rem;font-weight:700;margin-bottom:.35rem}
+    .pass .verdict{color:#16a34a} .defect .verdict{color:#dc2626} .error-box .verdict{color:#ea580c}
+    .metric-row{display:flex;justify-content:space-between;font-size:.8rem;color:#444;margin-top:.2rem}
+    .metric-row span{font-weight:600;color:#111}
+    .ci-row{font-size:.74rem;color:#666;margin-top:.35rem}
+    .latency{font-size:.72rem;color:#888;margin-top:.45rem;border-top:1px solid rgba(0,0,0,.07);padding-top:.3rem}
+    .warn-note{font-size:.72rem;color:#7c3aed;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:5px;padding:.4rem .6rem;margin-top:.55rem}
+    /* Method comparison table */
+    #cmp-table{margin-top:.8rem;display:none}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th{background:#f8f9fb;text-align:left;padding:.35rem .5rem;border-bottom:2px solid #e2e8f0}
+    td{padding:.3rem .5rem;border-bottom:1px solid #f0f0f0}
+    .vd{font-weight:700} .vd.pass{color:#16a34a} .vd.defect{color:#dc2626}
+    .rec-badge{font-size:.7rem;background:#fef9c3;color:#854d0e;border-radius:4px;padding:.1rem .3rem;margin-left:.3rem}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PatchCore Threshold Research Demo</h1>
+  <p>Compare 6 universal threshold methods — research findings from verified calibration experiments</p>
+  <div id="status-bar" class="unk">Connecting…</div>
+</header>
+
+<div class="row">
+  <!-- Left: upload + controls -->
+  <div class="card" style="max-width:420px">
+
+    <div id="drop-zone" role="button" tabindex="0" aria-label="Upload cable image">
+      <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tiff"/>
+      <p style="font-size:1.8rem">📷</p>
+      <p style="font-weight:600;margin-top:.4rem">Drop a cable image here</p>
+      <p style="color:#888;font-size:.8rem;margin-top:.2rem">or click to browse — PNG, JPG, BMP, TIFF</p>
+    </div>
+
+    <div id="preview-wrap">
+      <div class="tab-row">
+        <button class="tab active" onclick="showTab('original')">Original</button>
+        <button class="tab" id="tab-heatmap" onclick="showTab('heatmap')" style="display:none">Heatmap</button>
+        <button class="tab" id="tab-overlay" onclick="showTab('overlay')" style="display:none">Overlay</button>
+      </div>
+      <div class="img-frame">
+        <div id="pane-original"><img id="preview" alt="Preview"/></div>
+        <div id="pane-heatmap" style="display:none"><img id="heatmap-img" alt="Heatmap"/></div>
+        <div id="pane-overlay"  style="display:none"><img id="overlay-img"  alt="Overlay"/></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="run-btn" disabled style="margin-top:.8rem">Inspect</button>
+    <button class="btn btn-clear" id="clear-btn" style="display:none">Clear</button>
+
+    <div id="result" aria-live="polite"></div>
+
+  </div>
+
+  <!-- Right: settings -->
+  <div class="card" style="max-width:380px">
+    <h2>Threshold Settings</h2>
+
+    <!-- Condition context -->
+    <div style="margin-bottom:.7rem">
+      <label class="ctrl-label">Condition context <span style="font-weight:400;color:#888">(display only — does not change your selection)</span></label>
+      <select id="ctx-select" onchange="onContextChange()">
+        <option value="unknown">Unknown / original</option>
+        <option value="brightness">Brightness shift</option>
+        <option value="contrast">Contrast shift</option>
+        <option value="brightness_contrast">Brightness + contrast</option>
+        <option value="rotation">Camera rotation (use with border-crop)</option>
+      </select>
+      <div class="desc-box" id="ctx-rec">Loading recommendation…</div>
+    </div>
+
+    <!-- Method / percentile / scope -->
+    <div class="ctrl-grid triple" style="margin-bottom:.7rem">
+      <div>
+        <label class="ctrl-label">Method</label>
+        <select id="method-select" onchange="onMethodChange()">
+          <option value="1_GlobalOnly">M1 Global</option>
+          <option value="2_ArithMean">M2 Arith Mean</option>
+          <option value="3_Median" selected>M3 Median</option>
+          <option value="4_Minimax">M4 Minimax</option>
+          <option value="5_PooledConformal">M5 Pool Conf</option>
+          <option value="6_CrossCondWeighted">M6 Cross-Cond</option>
+        </select>
+      </div>
+      <div>
+        <label class="ctrl-label">Percentile</label>
+        <select id="pct-select" onchange="onMethodChange()">
+          <option value="p90" selected>P90 (better recall)</option>
+          <option value="p99">P99 (higher precision)</option>
+        </select>
+      </div>
+      <div>
+        <label class="ctrl-label">Scope</label>
+        <select id="scope-select" onchange="onMethodChange()">
+          <option value="all_25" selected>All 25 cond.</option>
+          <option value="rotation_only">Rotation only</option>
+        </select>
+      </div>
+    </div>
+    <div class="desc-box" id="method-desc" style="margin-bottom:.7rem"></div>
+
+    <!-- Threshold display -->
+    <div style="background:#f8f9fb;border:1px solid #e2e8f0;border-radius:8px;padding:.6rem .8rem;margin-bottom:.7rem">
+      <div style="font-size:.8rem;font-weight:600;color:#333">Selected threshold</div>
+      <div id="thresh-val" style="font-size:1.5rem;font-weight:700;color:#2563eb;margin:.15rem 0">—</div>
+      <div id="thresh-ci" style="font-size:.74rem;color:#666"></div>
+    </div>
+
+    <!-- Rotation -->
+    <div style="margin-bottom:.5rem">
+      <label class="ctrl-label">Rotation angle (°) <span style="font-weight:400;color:#888">0 = no crop, range −45…+45</span></label>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <input type="range" id="angle-slider" min="-45" max="45" step="1" value="0" oninput="onAngleChange()" style="flex:1"/>
+        <input type="number" id="angle-input" min="-45" max="45" step="1" value="0" oninput="onAngleChange()" style="width:60px"/>
+      </div>
+      <div id="angle-note" class="desc-box" style="margin-top:.4rem">
+        0° — standard pipeline (identical to original app). No border-crop applied.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Comparison table -->
+<div class="card" id="cmp-table">
+  <h2>All-method comparison (same image, same percentile/scope)</h2>
+  <table id="cmp-tbody-wrap">
+    <thead><tr><th>Method</th><th>Threshold</th><th>Verdict</th><th>Recommended</th></tr></thead>
+    <tbody id="cmp-tbody"></tbody>
+  </table>
+</div>
+
+<script>
+  /* ── API base ──────────────────────────────────────────────────────── */
+  const API = "http://localhost:5001";
+
+  /* ── DOM refs ─────────────────────────────────────────────────────── */
+  const dropZone    = document.getElementById("drop-zone");
+  const fileInput   = document.getElementById("file-input");
+  const previewWrap = document.getElementById("preview-wrap");
+  const previewImg  = document.getElementById("preview");
+  const heatmapImg  = document.getElementById("heatmap-img");
+  const overlayImg  = document.getElementById("overlay-img");
+  const runBtn      = document.getElementById("run-btn");
+  const clearBtn    = document.getElementById("clear-btn");
+  const resultDiv   = document.getElementById("result");
+  const statusBar   = document.getElementById("status-bar");
+  const cmpTable    = document.getElementById("cmp-table");
+  const cmpTbody    = document.getElementById("cmp-tbody");
+
+  let selectedFile   = null;
+  let threshData     = {};   // keyed by "method__percentile__scope"
+  let recMethodCache = {};   // keyed by context
+
+  /* ── Health + thresholds ───────────────────────────────────────────── */
+  async function init() {
+    try {
+      const h = await fetch(`${API}/health`).then(r => r.json());
+      statusBar.textContent = h.model_ready
+        ? `Model ready · ${h.n_threshold_entries} thresholds loaded`
+        : `Model not loaded — ${h.model_load_error || "unknown error"}`;
+      statusBar.className = h.model_ready ? "ok" : "err";
+    } catch {
+      statusBar.textContent = "Research backend unreachable (port 5001)";
+      statusBar.className = "err";
+    }
+    // Load threshold data
+    try {
+      const td = await fetch(`${API}/thresholds`).then(r => r.json());
+      threshData = td.entries;
+      onMethodChange();
+      onContextChange();
+    } catch { /* silent */ }
+  }
+  init();
+
+  /* ── Drag/drop ─────────────────────────────────────────────────────── */
+  dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("over"); });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("over"));
+  dropZone.addEventListener("drop", e => { e.preventDefault(); dropZone.classList.remove("over"); const f = e.dataTransfer?.files?.[0]; if(f) loadFile(f); });
+  dropZone.addEventListener("click", () => fileInput.click());
+  dropZone.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") fileInput.click(); });
+  fileInput.addEventListener("change", () => { if(fileInput.files?.[0]) loadFile(fileInput.files[0]); });
+
+  function loadFile(f) {
+    selectedFile = f;
+    previewImg.src = URL.createObjectURL(f);
+    previewWrap.style.display = "block";
+    runBtn.disabled = false;
+    clearBtn.style.display = "block";
+    clearResult();
+    resetHeatmapTabs();
+  }
+
+  clearBtn.addEventListener("click", () => {
+    selectedFile = null;
+    previewImg.src = "";
+    previewWrap.style.display = "none";
+    runBtn.disabled = true;
+    clearBtn.style.display = "none";
+    fileInput.value = "";
+    clearResult();
+    resetHeatmapTabs();
+    cmpTable.style.display = "none";
+  });
+
+  /* ── Tab switching ─────────────────────────────────────────────────── */
+  function showTab(name) {
+    ["original","heatmap","overlay"].forEach(n => {
+      document.getElementById(`pane-${n}`).style.display = n===name?"block":"none";
+      document.querySelectorAll(".tab-row .tab").forEach((t,i) => {
+        const names=["original","heatmap","overlay"];
+        t.classList.toggle("active", names[i]===name);
+      });
+    });
+  }
+  function resetHeatmapTabs() {
+    document.getElementById("tab-heatmap").style.display = "none";
+    document.getElementById("tab-overlay").style.display = "none";
+    heatmapImg.src = ""; overlayImg.src = "";
+    showTab("original");
+  }
+
+  /* ── Settings change ───────────────────────────────────────────────── */
+  function getKey() {
+    const m   = document.getElementById("method-select").value;
+    const p   = document.getElementById("pct-select").value.replace("p","P");   // P90/P99
+    const s   = document.getElementById("scope-select").value;
+    return `${m}__${p}__${s}`;
+  }
+  function onMethodChange() {
+    const key = getKey();
+    const e   = threshData[key];
+    if (!e) { document.getElementById("thresh-val").textContent = "—"; return; }
+    document.getElementById("thresh-val").textContent = e.value.toFixed(6);
+    const ci = (e.ci_lo != null)
+      ? `95% CI: [${e.ci_lo.toFixed(4)}, ${e.ci_hi.toFixed(4)}] width=${e.ci_width.toFixed(4)} · ${e.ci_note}`
+      : "No CI — fixed value (Global threshold is not estimated from data).";
+    document.getElementById("thresh-ci").textContent = ci;
+    document.getElementById("method-desc").textContent = e.method_description || "";
+  }
+  function onContextChange() {
+    const ctx = document.getElementById("ctx-select").value;
+    fetch(`${API}/recommend?context=${ctx}&percentile=${document.getElementById("pct-select").value}&scope=${document.getElementById("scope-select").value}`)
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("ctx-rec").textContent =
+          `Recommended: ${d.recommended_method_display}  |  ${d.rationale}`;
+        recMethodCache[ctx] = d.recommended_method;
+      })
+      .catch(() => { document.getElementById("ctx-rec").textContent = "Recommendation unavailable."; });
+  }
+  function onAngleChange() {
+    const s = document.getElementById("angle-slider");
+    const n = document.getElementById("angle-input");
+    if (document.activeElement === s) n.value = s.value;
+    if (document.activeElement === n) s.value = n.value;
+    const a = parseFloat(n.value) || 0;
+    document.getElementById("angle-note").textContent = a === 0
+      ? "0° — standard pipeline (identical to original app). No border-crop applied."
+      : `${a > 0 ? "+" : ""}${a}° — border-crop pipeline: rotate → crop S/(sin|θ|+cos|θ|) → resize to original size.`;
+  }
+
+  /* ── Inspect ───────────────────────────────────────────────────────── */
+  runBtn.addEventListener("click", async () => {
+    if (!selectedFile) return;
+    runBtn.disabled = true;
+    runBtn.innerHTML = '<span class="spinner"></span>Inspecting…';
+    clearResult();
+    cmpTable.style.display = "none";
+
+    const method = document.getElementById("method-select").value;
+    const pct    = document.getElementById("pct-select").value;
+    const scope  = document.getElementById("scope-select").value;
+    const ctx    = document.getElementById("ctx-select").value;
+    const angle  = parseFloat(document.getElementById("angle-input").value) || 0;
+
+    const form = new FormData();
+    form.append("image", selectedFile);
+
+    const url = `${API}/research_inspect?method=${method}&percentile=${pct}&scope=${scope}&context=${ctx}&rotation_angle=${angle}`;
+    try {
+      const resp = await fetch(url, { method:"POST", body:form });
+      const data = await resp.json();
+      if (!resp.ok) { showError(data.error||"Request failed.", data.detail||null); return; }
+      showResult(data);
+      if (data.heatmap_b64) {
+        heatmapImg.src = "data:image/png;base64," + data.heatmap_b64;
+        document.getElementById("tab-heatmap").style.display = "inline-block";
+      }
+      if (data.overlay_b64) {
+        overlayImg.src = "data:image/png;base64," + data.overlay_b64;
+        document.getElementById("tab-overlay").style.display = "inline-block";
+      }
+      buildComparisonTable(data);
+    } catch(err) {
+      showError("Could not reach research backend.", err.message);
+    } finally {
+      runBtn.innerHTML = "Inspect";
+      runBtn.disabled = false;
+    }
+  });
+
+  function showResult(d) {
+    const isD = d.verdict === "DEFECT";
+    const cls = isD ? "defect" : "pass";
+    const icon = isD ? "⚠️" : "✅";
+    const margin = (d.anomaly_score - d.threshold).toFixed(3);
+    const ci = (d.threshold_ci_lo != null)
+      ? `95% CI: [${d.threshold_ci_lo.toFixed(4)}, ${d.threshold_ci_hi.toFixed(4)}]`
+      : "No CI — fixed global threshold.";
+    const rotNote = d.rotation_applied
+      ? `<div class="ci-row">🔄 Border-crop applied: ${d.rotation_angle_deg}°</div>`
+      : "";
+    resultDiv.innerHTML = `
+      <div class="result-box ${cls}">
+        <div class="verdict">${icon} ${isD?"DEFECT DETECTED":"PASS — No defect"}</div>
+        <div class="metric-row">Anomaly score<span>${d.anomaly_score.toFixed(4)}</span></div>
+        <div class="metric-row">Threshold (${d.threshold_method_display}, ${d.threshold_percentile})<span>${d.threshold.toFixed(6)}</span></div>
+        <div class="metric-row">Margin (score − threshold)<span>${margin}</span></div>
+        <div class="ci-row">${ci}</div>
+        ${rotNote}
+        <div class="latency">⏱ ${d.inference_time_ms} ms · ${d.load_method}</div>
+        <div class="warn-note">⚠ ${d.warning}</div>
+      </div>`;
+    resultDiv.style.display = "block";
+  }
+
+  function showError(msg, detail) {
+    resultDiv.innerHTML = `<div class="result-box error-box"><div class="verdict">Error</div>
+      <div class="metric-row">${esc(msg)}</div>
+      ${detail?`<div class="metric-row" style="color:#666;font-size:.77rem;margin-top:.2rem">${esc(detail)}</div>`:""}
+      </div>`;
+    resultDiv.style.display = "block";
+  }
+
+  function clearResult() {
+    resultDiv.style.display = "none";
+    resultDiv.innerHTML = "";
+  }
+
+  function buildComparisonTable(data) {
+    if (!data.all_method_verdicts) return;
+    const ctx = document.getElementById("ctx-select").value;
+    const rec = recMethodCache[ctx] || "1_GlobalOnly";
+    cmpTbody.innerHTML = "";
+    for (const [m, v] of Object.entries(data.all_method_verdicts)) {
+      const isRec = m === rec;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${v.display}${isRec?'<span class="rec-badge">rec.</span>':""}</td>
+        <td>${v.threshold.toFixed(4)}</td>
+        <td class="vd ${v.verdict.toLowerCase()}">${v.verdict==="DEFECT"?"⚠️ DEFECT":"✅ PASS"}</td>
+        <td>${isRec?"★ Yes":"—"}</td>`;
+      cmpTbody.appendChild(tr);
+    }
+    cmpTable.style.display = "block";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+</script>
+</body>
+</html>

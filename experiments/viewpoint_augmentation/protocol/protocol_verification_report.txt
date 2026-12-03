@@ -1,0 +1,122 @@
+====================================================================
+SECTION 1 — Image Pool Verification
+====================================================================
+  Training-only images (memory bank): 179
+  Calibration images (threshold only): 45
+  Test-normal images: 58
+  Test-defect images: 92
+
+  Building content-hash index for train/good (224 images)...
+  Checking test/good vs train/good by content hash...
+  Content-identical files between train/good and test/good: 0
+  Checking test/defect vs train/good by content hash...
+  Content-identical files between test/defect and train/good: 0
+
+  Saved: data_leakage_verification.csv
+
+====================================================================
+SECTION 2 — Final Transformation Schedules
+====================================================================
+
+  CONFIG B — 6 training conditions (1 per category):
+  ID                 Name                        Border%  Rationale
+  --------------------------------------------------------------------
+  B_persp_003        perspective_s003               5.7%  Mildest perspective tilt; 5.7% border; first non-trivial keystone
+  B_hskew_003        hskew_a003                     1.5%  Mildest horizontal shear; 1.5% border; barely visible offset
+  B_vskew_003        vskew_a003                     1.5%  Mildest vertical shear; 1.5% border; symmetric counterpart to hskew
+  B_affine_1         affine_tx2ty1_1deg             2.9%  Minimal mount offset (tx=2%,ty=1%,rot=1°); 2.9% border
+  B_scale_105        scale_s105_tx2                 0.0%  5% zoom-in + minor pan; <0.1% border; camera slightly closer
+  B_rot_5            rotation_5deg                  4.0%  5° in-plane rotation; 4.0% border; smallest rotation in prior experiment
+
+  CONFIG C — 16 training conditions (all border < 10%):
+  ID                 Name                        Border%  Note
+  --------------------------------------------------------------------
+  C_persp_003        perspective_s003               5.7%  5.7% border
+  C_persp_005        perspective_s005               9.7%  9.7% border
+  C_hskew_003        hskew_a003                     1.5%  1.5% border
+  C_hskew_005        hskew_a005                     2.5%  2.5% border
+  C_hskew_008        hskew_a008                     4.0%  4.0% border
+  C_hskew_012        hskew_a012                     6.0%  6.0% border
+  C_vskew_003        vskew_a003                     1.5%  1.5% border
+  C_vskew_005        vskew_a005                     2.5%  2.5% border
+  C_vskew_008        vskew_a008                     4.0%  4.0% border
+  C_aff_1            affine_tx2ty1_1d               2.9%  2.9% border
+  C_aff_2            affine_tx4ty2_3d               4.1%  4.1% border
+  C_aff_3            affine_tx6ty3_5d               4.6%  4.6% border
+  C_scale_105        scale_s105_tx2                 0.0%  <0.1% border
+  C_scale_110        scale_s110_tx3                 0.0%  <0.1% border
+  C_rot_5            rotation_5deg                  4.0%  4.0% border
+  C_rot_10           rotation_10deg                 7.4%  7.4% border
+
+  STRESS-TEST CONDITIONS (evaluation only):
+  ID                 Name                        Border%  Decision
+  --------------------------------------------------------------------
+  ST_persp_007       perspective_s007              13.3%  13.3% border — decision: stress-test only
+  ST_persp_010       perspective_s010              18.9%  18.9% border — stress-test only
+  ST_persp_012       perspective_s012              22.4%  ~24% border  — stress-test only
+  ST_hskew_020       hskew_a020                    10.0%  ~12% border  — stress-test only
+  ST_vskew_012       vskew_a012                     6.0%  ~8% border   — stress-test only
+  ST_scale_095       scale_s095_tx3                10.2%  10.2% border — decision: stress-test only
+  ST_rot_15          rotation_15deg                10.1%  10.1% border — stress-test only
+  ST_rot_20          rotation_20deg                12.4%  16% border   — known failure (baseline)
+  ST_rot_30          rotation_30deg                15.5%  26% border   — known failure (baseline)
+
+====================================================================
+SECTION 3 — Dataset Counts
+====================================================================
+  Source training images (originals):       179
+  Config A — originals only:                179
+  Config B — originals + 6 augmentations:  1253  (179 × 7)
+  Config C — originals + 16 augmentations: 3043  (179 × 17)
+
+  Calibration images (never in training):   45
+  Test images — normal:                     58
+  Test images — defect:                     92
+  Test evaluation conditions:
+    Original (no transform):                1
+    Config C training conditions:           16
+    Stress-test conditions:                 9
+    Total evaluation conditions:            26
+
+  Predicted memory bank sizes (coreset_ratio=0.1):
+    Config A:    4582 patches × 1536 dims  (measured)
+    Config B: ~ 10080 patches × 1536 dims  (est. 20% aug efficiency)
+    Config C: ~ 19244 patches × 1536 dims  (est. 20% aug efficiency)
+  Note: 20% efficiency is a conservative estimate. Actual values to be recorded.
+
+====================================================================
+SECTION 4 — Source-Image Metadata Schema
+====================================================================
+  Every augmented image carries this metadata CSV row:
+    source_image_id           : 003.png
+    source_split              : train_only
+    transform_id              : C_persp_003
+    transform_type            : perspective
+    transform_param           : strength=0.03
+    border_pct                : 5.71
+    fill_rgb                  : [128, 128, 128]
+    config                    : C
+    included_in_training      : True
+
+  Exclusion rule: included_in_training=False for any image where
+  source_split != 'train_only' (i.e., calibration or test images).
+
+====================================================================
+SECTION 5 — Limitations (required disclosures)
+====================================================================
+
+  These transforms are 2D synthetic geometric warps applied to flat cable images.
+  They simulate the APPEARANCE of camera-angle changes but do NOT constitute:
+    - True 3D perspective projection (no depth or surface geometry is modelled)
+    - Physical camera-movement data (no actual viewpoint change occurs)
+    - Lighting-consistent viewpoint variation (illumination is not adjusted)
+    - Lens distortion simulation (no radial/tangential distortion modelled)
+
+  Concretely: a real camera tilted 10° forward would produce a perspective
+  image with lighting shifts on the cable surface and parallax between the
+  cable and its mount. Our warp produces only the geometric distortion.
+  Results cannot be directly compared to experiments with physical camera movement.
+
+  This experiment is correctly described as:
+    "Geometric-augmentation robustness experiment using 2D projective/affine warps
+     to simulate the appearance of camera misalignment."

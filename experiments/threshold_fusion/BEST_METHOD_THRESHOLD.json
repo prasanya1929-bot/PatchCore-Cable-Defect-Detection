@@ -1,0 +1,142 @@
+{
+  "best_method": {
+    "id": "3_BootstrapConfidence",
+    "name": "Bootstrap-based Confidence-Weighted Threshold Fusion",
+    "formula": "T = (conf_G * G + conf_L * L) / (conf_G + conf_L)",
+    "confidence": "conf = 1 / std(bootstrap_percentile_distribution)",
+    "bootstrap_iterations": 2000,
+    "random_seed": 42,
+    "percentile_targets": ["P90", "P99"],
+    "selection_basis": "Empirical composite ranking: 0.4*F1 + 0.3*Recall + 0.2*(1-FPR) + 0.1*AUROC"
+  },
+
+  "selection_rationale": {
+    "composite_score": 0.7931,
+    "mean_f1": 0.8008,
+    "mean_recall": 0.7453,
+    "mean_fpr": 0.1847,
+    "mean_auroc": 0.8615,
+    "f1_std_across_conditions": 0.0155,
+    "f1_95pct_ci": [0.7896, 0.8107],
+    "f1_ci_width": 0.0211,
+    "recall_95pct_ci": [0.7205, 0.7717],
+    "fpr_95pct_ci": [0.1231, 0.2562],
+    "key_advantage": "24% lower FPR than Union/Global baselines with near-equal recall; tightest confidence interval of all fusion methods",
+    "statistical_note": "Friedman p=0.3111, no pairwise Wilcoxon significance at n=7 conditions - ranking relies on effect size and stability (CI width, F1 std)"
+  },
+
+  "implementation": {
+    "model": "PatchCore wide_resnet50_2, layers layer2+layer3, coreset 0.1, num_neighbors 9",
+    "checkpoint": "cable_patchcore_approx.ckpt",
+    "model_modified": false,
+    "scoring_pipeline_modified": false,
+    "data_leakage": "none - thresholds derived exclusively from 45 calibration normal images",
+    "calibration_set": "45 held-out normal images from cable/train/good",
+    "global_threshold_source": "P90/P99 of 45 original calibration scores",
+    "local_threshold_source": "P90/P99 of same 45 images under each brightness factor"
+  },
+
+  "thresholds": {
+    "P90": {
+      "brightness_0.4": 51.214665,
+      "brightness_0.6": 50.981148,
+      "brightness_0.8": 51.190562,
+      "brightness_1.0": 51.171347,
+      "brightness_1.2": 51.912675,
+      "brightness_1.4": 52.210445,
+      "brightness_1.6": 52.802296
+    },
+    "P99": {
+      "brightness_0.4": 54.653826,
+      "brightness_0.6": 54.966281,
+      "brightness_0.8": 55.452748,
+      "brightness_1.0": 55.906873,
+      "brightness_1.2": 56.332081,
+      "brightness_1.4": 57.801986,
+      "brightness_1.6": 58.454485
+    }
+  },
+
+  "component_thresholds": {
+    "global_P90": 51.171347,
+    "global_P99": 55.906873,
+    "local_P90": {
+      "brightness_0.4": 51.244042,
+      "brightness_0.6": 50.777494,
+      "brightness_0.8": 51.211069,
+      "brightness_1.0": 51.171347,
+      "brightness_1.2": 52.674472,
+      "brightness_1.4": 53.871358,
+      "brightness_1.6": 54.994081
+    },
+    "local_P99": {
+      "brightness_0.4": 53.909525,
+      "brightness_0.6": 54.258373,
+      "brightness_0.8": 55.070936,
+      "brightness_1.0": 55.906873,
+      "brightness_1.2": 56.690118,
+      "brightness_1.4": 58.908011,
+      "brightness_1.6": 60.259347
+    }
+  },
+
+  "per_condition_performance": {
+    "brightness_0.4": {
+      "P90_threshold": 51.214665, "auroc": 0.8574, "recall": 0.7065, "fpr": 0.1897, "f1": 0.7738,
+      "P99_threshold": 54.653826, "recall_p99": 0.4674, "fpr_p99": 0.0172, "f1_p99": 0.6324
+    },
+    "brightness_0.6": {
+      "P90_threshold": 50.981148, "auroc": 0.8847, "recall": 0.7065, "fpr": 0.1034, "f1": 0.7975,
+      "P99_threshold": 54.966281, "recall_p99": 0.4457, "fpr_p99": 0.0345, "f1_p99": 0.6074
+    },
+    "brightness_0.8": {
+      "P90_threshold": 51.190562, "auroc": 0.8922, "recall": 0.7283, "fpr": 0.0862, "f1": 0.8171,
+      "P99_threshold": 55.452748, "recall_p99": 0.4130, "fpr_p99": 0.0517, "f1_p99": 0.5714
+    },
+    "brightness_1.0": {
+      "P90_threshold": 51.171347, "auroc": 0.8859, "recall": 0.7391, "fpr": 0.1034, "f1": 0.8193,
+      "P99_threshold": 55.906873, "recall_p99": 0.4022, "fpr_p99": 0.0345, "f1_p99": 0.5649
+    },
+    "brightness_1.2": {
+      "P90_threshold": 51.912675, "auroc": 0.86, "recall": 0.7391, "fpr": 0.1897, "f1": 0.7953,
+      "P99_threshold": 56.332081, "recall_p99": 0.3696, "fpr_p99": 0.0345, "f1_p99": 0.5312
+    },
+    "brightness_1.4": {
+      "P90_threshold": 52.210445, "auroc": 0.8355, "recall": 0.7935, "fpr": 0.2759, "f1": 0.8066,
+      "P99_threshold": 57.801986, "recall_p99": 0.2717, "fpr_p99": 0.0345, "f1_p99": 0.4202
+    },
+    "brightness_1.6": {
+      "P90_threshold": 52.802296, "auroc": 0.815, "recall": 0.8043, "fpr": 0.3448, "f1": 0.7957,
+      "P99_threshold": 58.454485, "recall_p99": 0.2935, "fpr_p99": 0.0345, "f1_p99": 0.4463
+    }
+  },
+
+  "per_defect_recall_P90_mean_across_conditions": {
+    "bent_wire": 1.0,
+    "cable_swap": 0.3095,
+    "combined": 0.8831,
+    "cut_inner_insulation": 0.5102,
+    "cut_outer_insulation": 0.7571,
+    "missing_cable": 0.9524,
+    "missing_wire": 0.7857,
+    "poke_insulation": 0.8143
+  },
+
+  "runner_up": {
+    "id": "9_MADRobust",
+    "name": "Robust Statistical Threshold Fusion (MAD-based)",
+    "composite_score": 0.7920,
+    "mean_f1": 0.7989,
+    "mean_fpr": 0.1773,
+    "note": "No resampling required, trivial computation; use if runtime budget is tight"
+  },
+
+  "generated_by": "experiments/threshold_fusion/threshold_fusion_comparison.py",
+  "result_sources": [
+    "results/fusion_method_summary.csv",
+    "results/fusion_aggregated_P90.csv",
+    "results/fusion_ranking_P90.csv",
+    "results/stat_bootstrap_ci_P90.csv",
+    "results/fusion_per_defect_recall_P90.csv"
+  ]
+}

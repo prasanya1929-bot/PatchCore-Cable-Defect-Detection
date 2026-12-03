@@ -1,0 +1,7 @@
+method,universal_P90,universal_P99,P90_ci_lo,P90_ci_hi,P99_ci_lo,P99_ci_hi,notes
+1_GlobalOnly,51.171347,55.906873,,,,,Original global P90/P99 from 45 calibration images
+2_ArithMean,57.01079426086956,59.56239026086956,,,,,Mean of 23 local P90s (global + 6 bright + 6 contrast + 10 rot)
+3_Median,54.774475,58.908011,,,,,Median of same 23 local P90s
+4_Minimax,66.689113,67.270789,,,,,Max of all 23 local P90s – conservative worst-case
+5_PooledConformal,64.51639048258464,67.37255096435547,64.49610137939453,64.52777404785157,66.77574920654297,67.37255096435547,Finite-sample conformal quantile pooled over (45×23) scores; resample images
+6_CrossCondWeighted,65.28699417565643,67.18586440619312,64.95585710064726,65.5129367153824,66.58459805225151,67.18586440619312,Confidence-weighted fusion of 3 type-level conformal thresholds

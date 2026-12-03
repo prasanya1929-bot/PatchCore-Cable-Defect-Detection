@@ -1,0 +1,694 @@
+{
+  "conditions": {
+    "original": {
+      "angle_deg": 0,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_-30": {
+      "angle_deg": -30,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_-20": {
+      "angle_deg": -20,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_-15": {
+      "angle_deg": -15,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_-10": {
+      "angle_deg": -10,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_-5": {
+      "angle_deg": -5,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_+5": {
+      "angle_deg": 5,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_+10": {
+      "angle_deg": 10,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_+15": {
+      "angle_deg": 15,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_+20": {
+      "angle_deg": 20,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    },
+    "angle_+30": {
+      "angle_deg": 30,
+      "categories": {
+        "good": {
+          "found": 58,
+          "expected": 58,
+          "status": "ok",
+          "corrupt": []
+        },
+        "bent_wire": {
+          "found": 13,
+          "expected": 13,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cable_swap": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "combined": {
+          "found": 11,
+          "expected": 11,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_inner_insulation": {
+          "found": 14,
+          "expected": 14,
+          "status": "ok",
+          "corrupt": []
+        },
+        "cut_outer_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_cable": {
+          "found": 12,
+          "expected": 12,
+          "status": "ok",
+          "corrupt": []
+        },
+        "missing_wire": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        },
+        "poke_insulation": {
+          "found": 10,
+          "expected": 10,
+          "status": "ok",
+          "corrupt": []
+        }
+      },
+      "total": 150,
+      "issues": []
+    }
+  },
+  "issues": [],
+  "summary": {
+    "original_0deg_matches_source": true,
+    "note_0deg": "0\u00b0 condition is a pixel-identical copy of the source image (no rotation applied)",
+    "total_files_found": 1650,
+    "total_issues": 0,
+    "corrupt_images": 0,
+    "rotation_spec": {
+      "method": "PIL.Image.rotate",
+      "resample": "BILINEAR",
+      "expand": false,
+      "fillcolor": [
+        0,
+        0,
+        0
+      ],
+      "note": "black fill for rotated corners; original dimensions preserved"
+    }
+  }
+}

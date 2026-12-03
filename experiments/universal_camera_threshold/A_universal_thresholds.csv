@@ -1,0 +1,13 @@
+method,percentile,threshold,bootstrap_ci_lo,bootstrap_ci_hi,analysis,n_cal_images,cal_conditions,conformal_disclaimer,contrast_approx
+1_GlobalOnly,P90,51.171347,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+1_GlobalOnly,P99,55.906873,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+2_ArithMean,P90,52.450679,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+2_ArithMean,P99,54.941743,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+3_Median,P90,52.2494,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+3_Median,P99,55.357796,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+4_Minimax,P90,54.23932,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+4_Minimax,P99,56.12352,,,A_camera_only,45,11 rotation angles (crop pipeline),,N/A — rotation only
+5_PooledConformal,P90,53.59632,52.6333,54.347,A_camera_only,45,11 rotation angles (crop pipeline),"EMPIRICAL ESTIMATE — marginal coverage over 11 angles, n=45 source images. Not a formal per-condition conformal guarantee.",N/A — rotation only
+5_PooledConformal,P99,57.415,55.9964,57.415,A_camera_only,45,11 rotation angles (crop pipeline),"EMPIRICAL ESTIMATE — marginal coverage over 11 angles, n=45 source images. Not a formal per-condition conformal guarantee.",N/A — rotation only
+6_CrossCondWeighted,P90,53.59632,52.6333,54.347,A_camera_only,45,11 rotation angles (crop pipeline),"EMPIRICAL ESTIMATE — marginal coverage over 11 angles, n=45 source images. Not a formal per-condition conformal guarantee.",N/A — rotation only
+6_CrossCondWeighted,P99,57.415,55.9964,57.415,A_camera_only,45,11 rotation angles (crop pipeline),"EMPIRICAL ESTIMATE — marginal coverage over 11 angles, n=45 source images. Not a formal per-condition conformal guarantee.",N/A — rotation only

@@ -1,0 +1,43 @@
+test,passed,detail
+file_exists:shift_scores.csv,True,missing
+file_exists:shift_summary.csv,True,missing
+file_exists:shift_per_defect.csv,True,missing
+file_exists:local_thresholds.csv,True,missing
+file_exists:experiment_config.json,True,missing
+shift_scores_rows,True,got 2100
+shift_scores_no_nan,True,0 NaN
+shift_scores_14_conditions,True,"['brightness_0.4', 'brightness_0.6', 'brightness_0.8', 'brightness_1.0', 'brightness_1.2', 'brightness_1.4', 'brightness_1.6', 'contrast_0.4', 'contrast_0.6', 'contrast_0.8', 'contrast_1.0', 'contrast_1.2', 'contrast_1.4', 'contrast_1.6']"
+shift_scores_150_per_condition,True,some conditions have != 150 rows
+summary_rows,True,got 120
+summary_no_nan_auroc,True,0 NaN
+local_thresholds_14_rows,True,got 14
+local_thresholds_finite,True,
+factor_1.0_identity_brightness_1.0,True,max_diff=0.000134  (row-aligned on source_id)
+factor_1.0_identity_contrast_1.0,True,max_diff=0.000134  (row-aligned on source_id)
+calibration_images_from_train_dir,True,calibration images are from cable/train/good/
+no_test_images_in_cal_paths,True,MVTec uses shared numeric names; full paths are distinct
+spot_check_auroc_brightness_1.0,True,diff=0.000030
+spot_check_TP_brightness_1.0,True,csv=37 calc=37
+spot_check_FP_brightness_1.0,True,csv=2 calc=2
+local_p99_positive_brightness_0.4,True,
+local_p99_positive_contrast_0.4,True,
+local_p99_positive_brightness_0.6,True,
+local_p99_positive_contrast_0.6,True,
+local_p99_positive_brightness_0.8,True,
+local_p99_positive_contrast_0.8,True,
+local_p99_positive_brightness_1.0,True,
+local_p99_positive_contrast_1.0,True,
+local_p99_positive_brightness_1.2,True,
+local_p99_positive_contrast_1.2,True,
+local_p99_positive_brightness_1.4,True,
+local_p99_positive_contrast_1.4,True,
+local_p99_positive_brightness_1.6,True,
+local_p99_positive_contrast_1.6,True,
+all_local_p99_finite,True,
+figure_exists:fig1_auroc_vs_factor_p99.png,True,
+figure_exists:fig2_recall_vs_factor_p99.png,True,
+figure_exists:fig3_fpr_vs_factor_p99.png,True,
+figure_exists:fig4_f1_vs_factor_p99.png,True,
+figure_exists:fig5_p90_all_metrics.png,True,
+figure_exists:fig6_per_defect_recall.png,True,
+figure_exists:fig7_method_heatmap_p99.png,True,

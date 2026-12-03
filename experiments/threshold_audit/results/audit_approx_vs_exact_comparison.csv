@@ -1,0 +1,7 @@
+method,approx_P90,exact_P90,diff_P90
+1_GlobalOnly,51.171347,51.171347,0.0
+2_ArithMean,52.307034,52.299822,-0.007212
+3_Median,52.0512,52.0512,0.0
+4_Minimax,54.994091,54.994091,0.0
+5_PooledConformal,53.591807,53.591807,0.0
+6_CrossCondWeighted,53.685926,53.689239,0.003313

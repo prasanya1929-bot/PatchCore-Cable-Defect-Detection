@@ -1,0 +1,17 @@
+# Cable inspection webapp — Python dependencies
+# Pin minor versions; update after testing on your environment.
+
+# Web framework
+flask==3.1.0
+flask-cors==4.0.1     # needed if frontend is served from a different origin
+
+# ML / inference  (anomalib pulls in torch & torchvision)
+# anomalib[full] includes all optional extras; use anomalib[core] to skip
+# lightning / wandb if you only need inference.
+anomalib[core]==2.0.0
+
+# Image handling
+Pillow==10.4.0
+
+# WSGI server for production use (do not use Flask dev server in production)
+gunicorn==22.0.0

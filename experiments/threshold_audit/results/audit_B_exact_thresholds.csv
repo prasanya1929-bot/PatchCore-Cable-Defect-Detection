@@ -1,0 +1,13 @@
+method,percentile,threshold_exact,bootstrap_ci_lo,bootstrap_ci_hi,analysis
+1_GlobalOnly,P90,51.171347,,,B_exact_contrast
+1_GlobalOnly,P99,55.906873,,,B_exact_contrast
+2_ArithMean,P90,52.299822,,,B_exact_contrast
+2_ArithMean,P99,55.588966,,,B_exact_contrast
+3_Median,P90,52.0512,,,B_exact_contrast
+3_Median,P99,55.357796,,,B_exact_contrast
+4_Minimax,P90,54.994091,,,B_exact_contrast
+4_Minimax,P99,60.259352,,,B_exact_contrast
+5_PooledConformal,P90,53.591807,52.6038,54.9878,B_exact_contrast
+5_PooledConformal,P99,60.699661,56.54,60.6997,B_exact_contrast
+6_CrossCondWeighted,P90,53.689239,52.7173,54.461,B_exact_contrast
+6_CrossCondWeighted,P99,56.687272,56.0421,56.6873,B_exact_contrast

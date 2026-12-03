@@ -1,0 +1,6 @@
+method,universal_P90,universal_P99,P90_ci_lo,P90_ci_hi,P99_ci_lo,P99_ci_hi
+Global_Only,51.171347,55.906873,,,,
+1_ArithMean,62.300914,63.249811,,,,
+2_Median,63.776695,63.882164,,,,
+3_Minimax,66.689113,67.270789,,,,
+4_PooledConformal,65.496207,67.372551,65.1871,65.768,66.7757,67.3726

@@ -1,0 +1,7 @@
+method,P90,P99,analysis,pool_size,n_conditions,n_images
+1_GlobalOnly,51.171347,55.906873,A,11,11,45
+2_ArithMean,52.450679,54.941743,A,11,11,45
+3_Median,52.2494,55.357796,A,11,11,45
+4_Minimax,54.23932,56.12352,A,11,11,45
+5_PooledConformal,53.59632,57.415,A,11,11,45
+6_CrossCondWeighted,53.59632,57.415,A,11,11,45

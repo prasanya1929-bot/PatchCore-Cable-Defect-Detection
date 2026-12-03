@@ -1,0 +1,125 @@
+{
+  "project": "cable_appearance_shift_global_local_combined",
+  "dataset": "MVTec AD \u2014 cable category",
+  "split": {
+    "memory_bank_training": {
+      "count": 179,
+      "source": "cable/train/good (filenames not in calibration set)"
+    },
+    "calibration": {
+      "count": 45,
+      "source": "cable/train/good (45 held-out normals from calibration CSV)",
+      "overlap_with_test": 0,
+      "note": "Filenames may share numbers with test/ (MVTec convention) but paths are distinct"
+    },
+    "test": {
+      "total": 150,
+      "by_category": {
+        "bent_wire": {
+          "count": 13,
+          "sample_hashes": [
+            "8a975698",
+            "dc5b1640",
+            "48ae7bd4"
+          ]
+        },
+        "cable_swap": {
+          "count": 12,
+          "sample_hashes": [
+            "6ae04717",
+            "e3999dad",
+            "1effbfc7"
+          ]
+        },
+        "combined": {
+          "count": 11,
+          "sample_hashes": [
+            "58dd7105",
+            "1ae579b3",
+            "bfea57d1"
+          ]
+        },
+        "cut_inner_insulation": {
+          "count": 14,
+          "sample_hashes": [
+            "8a386b8b",
+            "6cb5c724",
+            "8cb42713"
+          ]
+        },
+        "cut_outer_insulation": {
+          "count": 10,
+          "sample_hashes": [
+            "795b1c37",
+            "fae8a9a2",
+            "56ec7bf6"
+          ]
+        },
+        "good": {
+          "count": 58,
+          "sample_hashes": [
+            "444a525f",
+            "16a6fd1b",
+            "fdbdef34"
+          ]
+        },
+        "missing_cable": {
+          "count": 12,
+          "sample_hashes": [
+            "4fa398f3",
+            "caac5c9f",
+            "451e3dfa"
+          ]
+        },
+        "missing_wire": {
+          "count": 10,
+          "sample_hashes": [
+            "6ed62727",
+            "01079268",
+            "4ff2e986"
+          ]
+        },
+        "poke_insulation": {
+          "count": 10,
+          "sample_hashes": [
+            "ee105e2a",
+            "2bc93fa4",
+            "527fd56f"
+          ]
+        }
+      }
+    }
+  },
+  "conditions": {
+    "total": 15,
+    "list": [
+      "original",
+      "brightness_0.4",
+      "brightness_0.6",
+      "brightness_0.8",
+      "brightness_1.0",
+      "brightness_1.2",
+      "brightness_1.4",
+      "brightness_1.6",
+      "contrast_0.4",
+      "contrast_0.6",
+      "contrast_0.8",
+      "contrast_1.0",
+      "contrast_1.2",
+      "contrast_1.4",
+      "contrast_1.6"
+    ],
+    "transform": "PIL.ImageEnhance.Brightness / Contrast \u2014 applied independently to original",
+    "factor_1.0_pixel_identical": {
+      "brightness_1.0": true,
+      "contrast_1.0": true
+    },
+    "original_images_unmodified": true
+  },
+  "data_leakage_checks": {
+    "test_in_training": false,
+    "test_in_calibration": false,
+    "calibration_in_training": false,
+    "defective_in_calibration": false
+  }
+}

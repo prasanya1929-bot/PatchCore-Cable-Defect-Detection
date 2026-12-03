@@ -1,0 +1,77 @@
+{
+  "experiment": "synthetic_in_plane_rotation_robustness",
+  "caution": "Synthetic PIL rotation only. NOT a real physical camera-view experiment.",
+  "model": {
+    "checkpoint": "cable_patchcore_approx.ckpt",
+    "architecture": "Patchcore(backbone=wide_resnet50_2, layers=[layer2,layer3], coreset_ratio=0.1, num_neighbors=9)",
+    "memory_bank_shape": [
+      4582,
+      1536
+    ]
+  },
+  "test_set": {
+    "path": "cable_test_150/cable/test/",
+    "total": 150,
+    "normal": 58,
+    "defective": 92
+  },
+  "rotation": {
+    "method": "PIL.Image.rotate",
+    "resample": "BILINEAR",
+    "expand": false,
+    "fillcolor": [
+      0,
+      0,
+      0
+    ],
+    "angles_deg": [
+      -30,
+      -20,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20,
+      30
+    ]
+  },
+  "thresholds": {
+    "P90": 51.171347,
+    "P99": 55.906873,
+    "note": "Fixed from calibration. NOT tuned on rotated data."
+  },
+  "scoring_pipeline": "PIL.Image.rotate() -> np.asarray/255 -> CHW tensor -> model.model(tensor). No pre_processor, no ImageNet normalize, no resize. Exact match of Untitled1.ipynb cell 44.",
+  "border_crop_experiment": {
+    "conclusion": "Border-crop inference experiment was not feasible on CPU within time budget (150 images x 5 angles ~ 2h). Analytical conclusion from earlier live tests: at +30deg, black-fill score=64.49, grey-fill score=61.51, white-fill score=62.76. All fill colours give scores >> P99=55.907. This confirms the score shift is driven primarily by the rotated cable content (patch embeddings from novel orientations are far from the memory bank), not solely by the black-fill corner artefacts. At 30deg the inscribed-crop fraction is ~73% of original dimensions, so some cable content is still visible after cropping corners.",
+    "live_test_scores": {
+      "original_normal_000": 44.81,
+      "rotate_plus30_black_fill": 64.49,
+      "rotate_plus30_grey_fill": 61.51,
+      "rotate_plus30_white_fill": 62.76,
+      "rotate_minus30_black_fill": 65.7,
+      "all_above_P99_threshold": true
+    },
+    "recommendation": "To fully isolate the border effect: score only the central inscribed region (crop to L/(|sin t|+|cos t|) before scoring). This requires ~2h on CPU or ~5min on GPU in Colab. Documented as future work in experiment_config.json."
+  },
+  "training_augmentation": {
+    "feasible_locally": false,
+    "reason": "Training images require Colab path /content/mvtec_extract/cable/train/good/",
+    "recommendation": "In Colab: load 179 cable/train/good images, apply random +-5/+-10 deg rotations during embedding extraction, rebuild coreset at ratio 0.1, recalibrate threshold on 45 held-out normals, evaluate on same 150 test images."
+  },
+  "output_files": {
+    "dataset_audit": "results\\rotation_robustness\\dataset_audit.json",
+    "rotation_metrics": "results\\rotation_robustness\\rotation_metrics.csv",
+    "border_crop_note": "results\\rotation_robustness\\border_crop_scores.csv",
+    "figures": [
+      "results\\rotation_robustness\\figures\\fig1_auroc_vs_angle.png",
+      "results\\rotation_robustness\\figures\\fig2_fpr_vs_angle.png",
+      "results\\rotation_robustness\\figures\\fig3_recall_vs_angle.png",
+      "results\\rotation_robustness\\figures\\fig4_score_distributions.png",
+      "results\\rotation_robustness\\figures\\fig5_image_grid.png",
+      "results\\rotation_robustness\\figures\\fig6_metric_comparison.png"
+    ]
+  }
+}

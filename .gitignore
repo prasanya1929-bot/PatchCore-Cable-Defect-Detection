@@ -1,0 +1,31 @@
+﻿# Model checkpoints and memory bank
+*.ckpt
+*.pt
+*.pth
+
+# Large datasets
+cable/
+cable_test_150/
+appearance_shift_dataset/
+cable_real_samples/
+rotation_dataset/
+experiments/viewpoint_augmentation/augmented_dataset/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
